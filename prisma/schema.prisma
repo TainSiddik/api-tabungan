@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  Admin
+  User
+}
+
+enum Status {
+  Active
+  Inactive
+}
+
+model User {
+  id BigInt @id @default(autoincrement())
+  username String @unique @db.VarChar(50)
+  password String @db.VarChar(255)
+  name String? @db.VarChar(150)
+  hp String @unique @db.VarChar(20)
+  photo String? @db.VarChar(255)
+  role Role @default(User)
+  status Status @default(Active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("table_users")
+}
